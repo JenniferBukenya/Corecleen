@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Corecleen — Repayments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+      <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <style>
+    .header { background-color: #283890; height: 200px; width: 100%; }
+    .animated-btn { transition: transform .15s ease, box-shadow .15s ease; }
+    .animated-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(2,6,23,.12); }
+    i[class*="fa-"], .fa, .fa-solid, .fa-regular, .fa-brands { color: #283890; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+
+  <!-- header (kept inline so page is standalone) -->
+  <header class="header shadow-sm sticky top-0 z-30 text-white">
+    <div class="w-full h-full grid grid-cols-3 items-center px-8">
+      <div class="flex items-center justify-start">
+        <img src="img/corecleen logo-bg.png" alt="Logo" class="h-20 w-auto" />
+      </div>
+      <div class="flex items-center justify-center">
+        <h1 class="text-3xl font-bold text-center">Corecleen Dashboard</h1>
+      </div>
+      <div class="flex items-center justify-end">
+        <button id="logoutBtn" class="px-4 py-2 rounded-md animated-btn bg-slate-100 text-slate-700 text-sm">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-layout flex">
+    <div id="sidebar-container" class="w-64"></div>
+
+    <main class="main-content p-6 flex-1">
+      <h2 class="text-2xl font-bold mb-4">Repayment Schedule</h2>
+
+      <div class="bg-white p-4 rounded shadow mb-6 max-w-2xl">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium">Principal (UGX)</label>
+            <input id="loanPrincipal" type="number" class="mt-1 w-full border rounded p-2" placeholder="5000000" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Annual Rate (%)</label>
+            <input id="loanRate" type="number" step="0.01" class="mt-1 w-full border rounded p-2" placeholder="7.5" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Months</label>
+            <input id="loanMonths" type="number" class="mt-1 w-full border rounded p-2" placeholder="12" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Start Date</label>
+            <input id="loanStart" type="date" class="mt-1 w-full border rounded p-2" value="" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-3">
+          <button id="generateSched" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-600">Generate & Save</button>
+          <button id="clearSched" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-500">Clear Saved</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded shadow overflow-auto">
+        <table class="w-full">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="p-2 text-left">Inst.</th>
+              <th class="p-2 text-left">Due Date</th>
+              <th class="p-2 text-right">Principal</th>
+              <th class="p-2 text-right">Interest</th>
+              <th class="p-2 text-right">Total</th>
+              <th class="p-2 text-center">Paid</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <tr><td colspan="6" class="p-4 text-slate-500">No schedule yet. Generate one above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="schedule.js"></script>
+</body>
+</html>

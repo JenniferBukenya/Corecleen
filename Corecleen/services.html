@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Corecleen — Dashboard</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pQ0f9Qf2WlYxWq3bqW6g0b3j6t0u6B7r0z3Z0x8b2Gq1k9m3f7g9z2w5qv2y0b3K" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Tailwind CDN (for quick prototype) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small touches beyond default Tailwind */
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(6px); }
+    .animated-btn { transition: transform .15s ease, box-shadow .15s ease; }
+    .animated-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(2,6,23,.12); }
+    .table-scroll { max-height: 320px; overflow:auto; }
+    .header { background-color: #283890; height: 100px; width: 100%; }
+
+     i[class*="fa-"], .fa, .fa-solid, .fa-regular, .fa-brands {
+      color: #283890;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+      <!-- NAV -->
+  <header class="header shadow-sm sticky top-0 z-30 text-white">
+    <div class="w-full h-full grid grid-cols-3 items-center px-8 py-15">
+      <div class="flex items-center justify-start gap-3">
+        <img src="img/corecleen logo-bg.png" alt="Logo" class="h-40 w-auto">
+      </div>
+      <div class="flex items-center justify-space-between gap-8 m-4">
+        <!-- <a href="services.html" class="  ">Services</a>
+        <a href="services.html" class="">Book a service</a> -->
+        <h1 class="text-xl font-bold text-center">Corecleen Dashboard</h1>
+      </div>
+      <div class="flex items-center justify-end">
+        <!-- <button id="contactSupportBtn" class="px-3 py-2 rounded-md animated-btn bg-emerald-500 text-white text-sm">Contact Support</button> -->
+        <button id="logoutBtn" class="px-3 py-2 rounded-md animated-btn bg-slate-100 text-slate-700 text-sm">Sign out</button>
+      </div>
+    </div>
+  </header> 
+
+    <div class="dashboard-layout">
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <h2 class="text-2xl font-bold mb-4">My Applied Services</h2>
+  <table class="w-full border bg-white rounded shadow">
+    <thead class="bg-green-700 text-white">
+      <tr>
+        <th class="p-2 text-left">Service Name</th>
+        <th class="p-2 text-left">Date Applied</th>
+        <th class="p-2 text-left">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="p-2">Home Deep Cleaning</td>
+        <td class="p-2">2025-10-27</td>
+        <td class="p-2 text-yellow-600">Pending</td>
+      </tr>
+    </tbody>
+  </table>
+    </main>
+  </div>
+
+ <script src="sidebar.js"></script>
+</body>
+</html>
